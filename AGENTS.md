@@ -17,9 +17,13 @@ There is NO deploy verb and no local signing. The release pipeline:
 2. The same run rewrites `Casks/<app>.rb` in
    `github.com/alexjmiller5/homebrew-tap` (version, sha256, release-asset
    url) and pushes.
-3. Alex's Macs consume it declaratively: `homebrew.casks = ["<app>"]` (tap
-   `alexjmiller5/tap`) in nix-config, then rebuild. Never install the app
-   imperatively.
+3. Alex's Macs consume it declaratively:
+   `homebrew.casks = ["alexjmiller5/tap/<app>"]` in nix-config, then rebuild.
+   ALWAYS fully qualify the token — a bare token resolves against
+   homebrew/cask first and can collide (bare "gemini" is MacPaw's disk
+   cleaner). Check with `brew info --cask <token>` before choosing it. The
+   tap must be trusted once per machine (`brew trust alexjmiller5/tap` —
+   in nix-config's MANUAL). Never install the app imperatively.
 
 After pushing a tag, verify with `gh run watch <id> --exit-status` — never
 assume the release succeeded.
@@ -70,7 +74,7 @@ Write the test first (`Tests/`), then the code. Replace the scaffold test in
 4. Create the GH repo (description + topics per the repo-metadata skill),
    push main, confirm `check.yml` is green.
 5. First release: `git tag v0.1.0 && git push origin v0.1.0`, then
-   `gh run watch --exit-status`. Add `homebrew.casks = ["<app>"]` to
+   `gh run watch --exit-status`. Add `homebrew.casks = ["alexjmiller5/tap/<app>"]` to
    nix-config; Alex rebuilds.
 
 ## Hardcoded owner assumptions
