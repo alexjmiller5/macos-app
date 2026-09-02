@@ -66,6 +66,7 @@ No `deploy`: releasing = `git tag vX.Y.Z && git push origin vX.Y.Z`.
     strip the import, `posthogAPIKey` constant, and `init()` from
     `App/App.swift`.
   - Adopted → fill the `posthogAPIKey` constant from the shared 1P item
+    `op://4eeyrkqibibn7k4j6rz2fbzvxm/2o56i67jtrxwegu5oqof2ndppy/credential`
     ("PostHog Project API Key", AI Agent vault) - publishable key, not a
     secret, so it lives in source. Capture explicit named events with
     `PostHogSDK.shared.capture("event")`; no autocapture is enabled, keep
@@ -87,7 +88,7 @@ Write the test first (`Tests/`), then the code. Replace the scaffold test in
    Also ASK Alex whether this app gets analytics (personal/internal apps
    default no → delete the PostHog wiring per the Conventions bullet);
    adopted → fill `posthogAPIKey` in `App/App.swift` from the shared 1P
-   item ("PostHog Project API Key", AI Agent vault).
+   item (ID ref in the Conventions bullet above).
 2. `just gen && just check && just test` — must pass clean.
 3. Add at least one project-vault ref to `.env.tpl` (see its comment block),
    then Alex runs `op-project-bootstrap .env.tpl --repo <owner/name>` —
