@@ -53,6 +53,18 @@ Standard verb set (see global AGENTS.md):
 
 No `deploy`: releasing = `git tag vX.Y.Z && git push origin vX.Y.Z`.
 
+## Conventions
+
+- **Analytics: PostHog** (house standard - one shared PostHog Cloud project
+  across ALL of Alex's apps, web + native, segmented by the `app` super
+  property = the bundle id). Wired in `App/App.swift`: no-ops until the
+  `posthogAPIKey` constant is filled from the shared 1P item ("PostHog
+  Project API Key", AI Agent vault) at scaffold time - it's a publishable
+  key, not a secret, so it lives in source. Capture explicit named events
+  with `PostHogSDK.shared.capture("event")`; no autocapture is enabled,
+  keep it that way (free-tier event budget + narrow App Store privacy
+  labels: Identifiers + Usage Data, not linked to identity, no ATT prompt).
+
 ## TDD
 
 Write the test first (`Tests/`), then the code. Replace the scaffold test in
@@ -65,6 +77,8 @@ Write the test first (`Tests/`), then the code. Replace the scaffold test in
    ContentView.swift, Tests, .env.tpl, release.yml — cask token + desc —
    README.md). App name is PascalCase; bundle id stays
    `com.alexmiller.<lowercase-app>`; cask token is the lowercase app name.
+   Also fill the `posthogAPIKey` constant in `App/App.swift` from the
+   shared 1P item ("PostHog Project API Key", AI Agent vault).
 2. `just gen && just check && just test` — must pass clean.
 3. Add at least one project-vault ref to `.env.tpl` (see its comment block),
    then Alex runs `op-project-bootstrap .env.tpl --repo <owner/name>` —
