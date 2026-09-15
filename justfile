@@ -22,8 +22,14 @@ test: gen
       -destination "platform=macOS" \
       CODE_SIGNING_ALLOWED=NO test
 
-# unsigned macOS build — the CI correctness gate
+# unsigned macOS build — the CI correctness gate. A Mac app without a Dock
+# icon looks broken, so the icon is a gate too: the mac slots of
+# AppIcon.appiconset must point at a real image (one 1024px PNG is enough;
+# list it for every mac size, as Receptor does).
 check: gen
+    @jq -e '[.images[] | select(.idiom == "mac") | .filename // empty] | length > 0' \
+      App/Assets.xcassets/AppIcon.appiconset/Contents.json >/dev/null \
+      || { echo "AppIcon.appiconset has no mac icon image - add a 1024px PNG and list it for the mac sizes"; exit 1; }
     xcodebuild -project {{app}}.xcodeproj -scheme {{app}} \
       -destination "platform=macOS" \
       CODE_SIGNING_ALLOWED=NO build

@@ -94,6 +94,13 @@ Write the test first (`Tests/`), then the code. Replace the scaffold test in
 
 ## New-project checklist (delete this section after setup)
 
+0. **App icon, non-negotiable.** Drop a 1024×1024 PNG into
+   `App/Assets.xcassets/AppIcon.appiconset/` and list it for every `mac`
+   size in `Contents.json` (16/32/128/256/512 at 1x and 2x; the same file
+   for all is fine, Xcode downsamples). `just check` fails without it. A
+   multiplatform target that reuses an iOS icon set still needs the `mac`
+   idiom entries - an `ios`-platform-only entry gives the Mac app no Dock
+   icon (Offline Shazam shipped that way once).
 1. `grep -rn CHANGEME .` → replace every hit (project.yml, justfile,
    ContentView.swift, Tests, .env.tpl, release.yml — cask token + desc —
    README.md). App name is PascalCase; bundle id stays
