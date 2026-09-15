@@ -27,7 +27,8 @@ test: gen
 # AppIcon.appiconset must point at a real image (one 1024px PNG is enough;
 # list it for every mac size, as Receptor does).
 check: gen
-    @f=$(jq -r '[.images[] | select(.idiom == "mac") | .filename // empty][0] // empty' \
+    @[ "{{app}}" != "CHANGEME" ] || { echo "icon gate arms once the app is named"; exit 0; }; \
+      f=$(jq -r '[.images[] | select(.idiom == "mac") | .filename // empty][0] // empty' \
       App/Assets.xcassets/AppIcon.appiconset/Contents.json); \
       [ -n "$f" ] && [ -f "App/Assets.xcassets/AppIcon.appiconset/$f" ] \
       || { echo "AppIcon.appiconset has no mac icon image - add a 1024px PNG and list it for the mac sizes"; exit 1; }; \

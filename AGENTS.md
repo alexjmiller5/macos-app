@@ -98,8 +98,8 @@ Write the test first (`Tests/`), then the code. Replace the scaffold test in
    `App/Assets.xcassets/AppIcon.appiconset/AppIcon.png` with a real
    1024×1024 icon (pick it per the `icons` skill); `Contents.json` already
    lists it for every `mac` size (the same file for all is fine, Xcode
-   downsamples). `just check` fails while the placeholder is still there
-   or the mac entries are missing. A
+   downsamples). Once step 1 renames the app, `just check` fails while the placeholder
+   is still there or the mac entries are missing. A
    multiplatform target that reuses an iOS icon set still needs the `mac`
    idiom entries - an `ios`-platform-only entry gives the Mac app no Dock
    icon (Offline Shazam shipped that way once).
