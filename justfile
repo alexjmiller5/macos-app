@@ -27,9 +27,12 @@ test: gen
 # AppIcon.appiconset must point at a real image (one 1024px PNG is enough;
 # list it for every mac size, as Receptor does).
 check: gen
-    @jq -e '[.images[] | select(.idiom == "mac") | .filename // empty] | length > 0' \
-      App/Assets.xcassets/AppIcon.appiconset/Contents.json >/dev/null \
-      || { echo "AppIcon.appiconset has no mac icon image - add a 1024px PNG and list it for the mac sizes"; exit 1; }
+    @f=$(jq -r '[.images[] | select(.idiom == "mac") | .filename // empty][0] // empty' \
+      App/Assets.xcassets/AppIcon.appiconset/Contents.json); \
+      [ -n "$f" ] && [ -f "App/Assets.xcassets/AppIcon.appiconset/$f" ] \
+      || { echo "AppIcon.appiconset has no mac icon image - add a 1024px PNG and list it for the mac sizes"; exit 1; }; \
+      [ "$(shasum -a 256 "App/Assets.xcassets/AppIcon.appiconset/$f" | cut -d' ' -f1)" != "08557638b0ed923eb8595052c88798e51fa6d7be240417ffd88048af73494cf2" ] \
+      || { echo "AppIcon.png is still the template placeholder - design a real icon (see the icons skill)"; exit 1; }
     xcodebuild -project {{app}}.xcodeproj -scheme {{app}} \
       -destination "platform=macOS" \
       CODE_SIGNING_ALLOWED=NO build
