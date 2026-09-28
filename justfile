@@ -38,6 +38,14 @@ check: gen
       -destination "platform=macOS" \
       CODE_SIGNING_ALLOWED=NO build
 
+# Debug build launched from build/ - never installed to /Applications
+run: gen
+    xcodebuild -project {{app}}.xcodeproj -scheme {{app}} \
+      -destination "platform=macOS" -configuration Debug \
+      -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO build
+    open "build/DerivedData/Build/Products/Debug/{{app}}.app"
+    @echo "running build/DerivedData/Build/Products/Debug/{{app}}.app"
+
 # auto-fix formatting (swift-format ships with Xcode 16+; no-op if missing)
 fmt:
     @command -v swift-format >/dev/null \

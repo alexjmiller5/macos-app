@@ -9,6 +9,7 @@ brew install xcodegen just   # once per machine
 just dev                     # generate xcodeproj + open Xcode
 just test                    # unit tests (no signing)
 just check                   # unsigned build (CI gate)
+just run                     # Debug build launched from build/
 just build                   # unsigned Release build into build/
 ```
 
