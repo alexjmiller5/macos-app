@@ -17,6 +17,9 @@ settings:
       # Same story: Xcode templates set this for Debug, XcodeGen does not -
       # without it `@testable import` fails against the built app module
       ENABLE_TESTABILITY: YES
+      # Same story: XcodeGen leaves Debug at the optimized default, and SwiftUI
+      # previews refuse an optimized build ("Not built with -Onone")
+      SWIFT_OPTIMIZATION_LEVEL: "-Onone"
 packages:
   PostHog:
     url: https://github.com/PostHog/posthog-ios
