@@ -53,6 +53,8 @@ Standard verb set (see global AGENTS.md):
 | `just build` | Unsigned Release build into `build/` (CI signs this) |
 
 No `deploy`: releasing = `git tag vX.Y.Z && git push origin vX.Y.Z`.
+A release happens only when Alex asks for one; ordinary changes never touch
+the version. When to release and which number: the `semver` skill.
 
 ## Conventions
 
