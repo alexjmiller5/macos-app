@@ -4,13 +4,15 @@
 set shell := ["bash", "-cu"]
 
 app := "CHANGEME"
+# ssh host of the Mac that gets the pre-release build; empty = this Mac
+mac_install_host := env_var_or_default("MAC_INSTALL_HOST", "")
 
 default:
     @just --list
 
 # regenerate the xcodeproj from project.yml (run after editing project.yml or adding files)
 gen:
-    xcodegen generate
+    XCODEGEN="$(realpath "$(command -v xcodegen)")"; "$XCODEGEN" generate
 
 # open in Xcode for the normal edit/run loop
 dev: gen
@@ -62,5 +64,26 @@ build: gen
     rm -rf "build/{{app}}.app"
     ditto "build/DerivedData/Build/Products/Release/{{app}}.app" "build/{{app}}.app"
     @echo "built build/{{app}}.app (unsigned)"
+
+# pre-release: Release build copied to ~/Applications on this Mac or MAC_INSTALL_HOST, then opened
+install: build
+    #!/usr/bin/env bash
+    set -euo pipefail
+    artifact="$PWD/build/{{app}}.app"
+    dest="Applications/{{app}}.app"
+    host="{{mac_install_host}}"
+    if [ -z "$host" ]; then
+      mkdir -p ~/Applications; pkill -x "{{app}}" || true
+      rsync -a --delete "$artifact/" ~/"$dest/"
+      open ~/"$dest"
+    else
+      ssh="ssh -o ConnectTimeout=5"
+      $ssh "$host" "mkdir -p ~/Applications; pkill -x '{{app}}'; true" \
+        && rsync -a --delete -e "$ssh" "$artifact/" "$host:$dest/" \
+        && $ssh "$host" "open ~/'$dest'" \
+        || { echo "install failed: $host is not reachable"; echo "artifact: $artifact"; \
+             echo "install: MAC_INSTALL_HOST=$host just install"; exit 1; }
+    fi
+    echo "installed ~/$dest${host:+ on $host}"
 
 # --- project-specific ---

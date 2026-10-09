@@ -51,6 +51,7 @@ Standard verb set (see global AGENTS.md):
 | `just run` | Debug build launched from `build/`, never installed to /Applications |
 | `just fmt` | swift-format in place (no-op if missing) |
 | `just build` | Unsigned Release build into `build/` (CI signs this) |
+| `just install` | Pre-release for Alex: `just build` copied to `~/Applications/<App>.app` (beside the cask in `/Applications`) and opened; `MAC_INSTALL_HOST` = ssh host of the Mac that gets it, unset = this Mac |
 
 No `deploy`: releasing = `git tag vX.Y.Z && git push origin vX.Y.Z`.
 A release happens only when Alex asks for one; ordinary changes never touch
@@ -94,7 +95,10 @@ the version. When to release and which number: the `semver` skill.
 1. Logic: `just test` (write the test first).
 2. The app on screen: `just run`, then look at and drive the window with the
    `mac-control` skill (screenshot, accessibility tree, clicks).
-3. Users get it by tag (`vX.Y.Z` → signed, notarized cask); never hand-copy a
+3. Alex tests it: `just install` puts a pre-release build in
+   `~/Applications`; tell him what to check, and suggest a release only once
+   he confirms (`semver` skill; several changes ship as one release).
+4. Users get it by tag (`vX.Y.Z` → signed, notarized cask); never hand-copy a
    build into /Applications.
 
 Procedure and gotchas: the `apple-dev` skill.

@@ -11,6 +11,7 @@ just test                    # unit tests (no signing)
 just check                   # unsigned build (CI gate)
 just run                     # Debug build launched from build/
 just build                   # unsigned Release build into build/
+just install                 # build/ copied to ~/Applications (MAC_INSTALL_HOST: another Mac)
 ```
 
 ## Releasing
