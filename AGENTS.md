@@ -90,6 +90,16 @@ the version. When to release and which number: the `semver` skill.
     labels: Identifiers + Usage Data, not linked to identity, no ATT
     prompt).
 
+## Iterate locally, release after the owner confirms
+
+- Pre-release builds go to the owner's Mac locally (`just install`); push a
+  release tag only after the owner confirms iteration is done.
+- **CI hygiene.** Checks run on pushes to `main` and on pull requests and
+  cancel superseded runs (`concurrency`, `cancel-in-progress`); cancelled
+  runs send no failure mail. Slow UI or accessibility suites run on demand
+  (`workflow_dispatch`) or before a release, never on every push, branch or
+  tag. A workflow that needs secrets skips in the template repo itself.
+
 ## Verify
 
 1. Logic: `just test` (write the test first).
