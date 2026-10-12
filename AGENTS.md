@@ -113,7 +113,8 @@ Write the test first (`Tests/`), then the code. Replace the scaffold test in
 
 0. **App icon, non-negotiable.** Replace the grey placeholder
    `App/Assets.xcassets/AppIcon.appiconset/AppIcon.png` with a real
-   1024×1024 icon (pick it per the `icons` skill); `Contents.json` already
+   1024×1024 icon, designed per the `icons` skill ("A project's own icon":
+   macOS 26 rounded-square grid); `Contents.json` already
    lists it for every `mac` size (the same file for all is fine, Xcode
    downsamples). Once step 1 renames the app, `just check` fails while the placeholder
    is still there or the mac entries are missing. A
