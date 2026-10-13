@@ -89,6 +89,12 @@ the version. When to release and which number: the `semver` skill.
     is enabled, keep it that way (event budget + narrow App Store privacy
     labels: Identifiers + Usage Data, not linked to identity, no ATT
     prompt).
+- Version label: the Settings scene, or the main window's footer until there
+  is one, shows `VersionLabel()` ("Version <short> (<build>)", small secondary
+  text) from `App/VersionLabel.swift`. It reads `Bundle.main` at run time, so
+  `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` in `project.yml` stay the
+  single version source: no hardcoded copy, nothing beyond the public version.
+  Keep it when restyling.
 
 ## Iterate locally, release after the owner confirms
 
