@@ -96,10 +96,13 @@ the version. When to release and which number: the `semver` skill.
   single version source: no hardcoded copy, nothing beyond the public version.
   Keep it when restyling.
 
-## Iterate locally, release after the owner confirms
+## Local prototype before CI
 
-- Pre-release builds go to the owner's Mac locally (`just install`); push a
-  release tag only after the owner confirms iteration is done.
+- Follow the `apple-dev` macOS prototype approval procedure before pushing
+  or dispatching CI. Transfer the locally tested preview to the owner's Mac
+  with `MAC_INSTALL_HOST=<testing-mac-ssh-host> just install` or the project's
+  isolated preview recipe. Wait for the owner to test and approve the exact
+  iteration before triggering CI.
 - **CI hygiene.** Checks run on pushes to `main` and on pull requests and
   cancel superseded runs (`concurrency`, `cancel-in-progress`); cancelled
   runs send no failure mail. Slow UI or accessibility suites run on demand
@@ -111,9 +114,8 @@ the version. When to release and which number: the `semver` skill.
 1. Logic: `just test` (write the test first).
 2. The app on screen: `just run`, then look at and drive the window with the
    `mac-control` skill (screenshot, accessibility tree, clicks).
-3. Alex tests it: `just install` puts a pre-release build in
-   `~/Applications`; tell him what to check, and suggest a release only once
-   he confirms (`semver` skill; several changes ship as one release).
+3. Alex tests and approves the local prototype. Then run CI on the approved
+   change and follow the `semver` skill for release.
 4. Users get it by tag (`vX.Y.Z` → signed, notarized cask); never hand-copy a
    build into /Applications.
 
